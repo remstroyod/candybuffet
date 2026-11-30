@@ -173,6 +173,17 @@ function cb_keycrm_send_order( Order $order, bool $retry = true ): bool {
     ],
   ];
 
+  // Промокод (плагін cb-promocodes): стандартне поле KeyCRM «promocode»,
+  // а якщо в налаштуваннях промокодів задано UUID кастомного поля — ще й у нього.
+  $promo_code = (string) get_post_meta( $order->ID, 'cbp_code', true );
+  if ( $promo_code !== '' ) {
+    $jayParsedAry['promocode'] = $promo_code;
+    $crm_field = class_exists( '\CandyBuffet\Promocodes\Texts' ) ? trim( (string) \CandyBuffet\Promocodes\Texts::setting( 'crm_field' ) ) : '';
+    if ( $crm_field !== '' ) {
+      $jayParsedAry['custom_fields'] = [ [ 'uuid' => $crm_field, 'value' => $promo_code ] ];
+    }
+  }
+
   $headers = array(
     'Content-Type'  => 'application/json',
     'Accept'        => 'application/json',
@@ -186,6 +197,20 @@ function cb_keycrm_send_order( Order $order, bool $retry = true ): bool {
     'headers' => $headers,
     'body'    => json_encode( $jayParsedAry ),
   ] );
+
+  // KeyCRM відхилив промокод (напр. такого промокоду немає в самій CRM) або кастомне поле —
+  // замовлення важливіше: повторюємо без них, код і сума знижки лишаються в коментарі менеджера.
+  if ( ! is_wp_error( $response ) && (int) wp_remote_retrieve_response_code( $response ) === 422
+       && ( isset( $jayParsedAry['promocode'] ) || isset( $jayParsedAry['custom_fields'] ) )
+       && preg_match( '~promocode|custom_fields~i', (string) wp_remote_retrieve_body( $response ) ) ) {
+    error_log( '[keycrm] order ' . $order->ID . ': promocode rejected, resending without it: ' . wp_remote_retrieve_body( $response ) );
+    unset( $jayParsedAry['promocode'], $jayParsedAry['custom_fields'] );
+    $response = wp_remote_post( $crm['url'] . '/order', [
+      'timeout' => 20,
+      'headers' => $headers,
+      'body'    => json_encode( $jayParsedAry ),
+    ] );
+  }
 
   remove_action( 'http_api_debug', 'debug_wp_remote_post_and_get_request', 10 );
 

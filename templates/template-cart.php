@@ -81,7 +81,7 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                   <div data-cbbf-frag="hint"><?= $f( 'hint' ) ?></div>
                 </div>
 
-                <div class="cart-box__widget cbbf-widget-upsell" data-cbbf-frag="upsell"><?= $f( 'upsell' ) ?></div>
+                <div class="cart-box__widget cbbf-widget-upsell" id="cart-upsell" data-cbbf-frag="upsell"><?= $f( 'upsell' ) ?></div>
 
                 <? if ( $packs ): ?>
                   <div class="cart-box__widget cbbf-packs" id="cart-photo-packs">
