@@ -175,8 +175,11 @@ function cb_ty_mask_phone( string $phone ): string {
 
   $last = substr( $digits, -2 );
 
-  if ( strlen( $digits ) >= 12 ) {
-    return '+' . substr( $digits, 0, 3 ) . ' •• ••• •• ' . $last;
+  if ( strlen( $digits ) === 12 && strpos( $digits, '380' ) === 0 ) {
+    return '+380 •• ••• •• ' . $last;
+  }
+  if ( strlen( $digits ) >= 8 && $digits[0] !== '0' ) {
+    return '+•• ••• ••• ' . $last; // іноземний номер: код країни буває 1–3 цифри
   }
 
   return '••• •• ' . $last;
@@ -704,3 +707,10 @@ add_action( 'wp_footer', function () {
   </script>
   <?php
 }, 100 );
+
+// Прізвища (покупця й отримувача), збережені в браузері для кошика (assets/checkout/checkout-fields.js), після замовлення більше не потрібне.
+add_action( 'wp_footer', function () {
+  if ( cb_ty_is_page() ) {
+    echo "<script>try{localStorage.removeItem('cb_checkout_last_name');localStorage.removeItem('cb_checkout_gift_last_name')}catch(e){}</script>\n";
+  }
+} );
