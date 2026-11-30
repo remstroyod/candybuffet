@@ -172,6 +172,10 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                     <label for="gift-to-name" class="control-label">Ім’я отримувача</label>
                   </div>
                   <div class="form-group">
+                    <input name="gift[to_last_name]" id="gift-to-last-name" type="text" class="form-control" autocomplete="off" aria-required="true">
+                    <label for="gift-to-last-name" class="control-label">Прізвище отримувача</label>
+                  </div>
+                  <div class="form-group">
                     <input name="gift[to_phone]" id="gift-to-phone" type="tel" inputmode="tel" class="form-control" autocomplete="off"
                            data-mask="+380 99 999 99 99" aria-required="true">
                     <label for="gift-to-phone" class="control-label">Телефон отримувача</label>
@@ -195,8 +199,12 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                 <div class="cart-box__widget-title">Контактні дані</div>
                 <div class="cart-box__contacts">
                   <div class="form-group">
-                    <input name="billing[name]" id="field-cart-contact-name" type="text" autocomplete="name" aria-required="true" class="form-control">
+                    <input name="billing[name]" id="field-cart-contact-name" type="text" autocomplete="given-name" aria-required="true" class="form-control">
                     <label for="field-cart-contact-name" class="control-label">Ім’я</label>
+                  </div>
+                  <div class="form-group">
+                    <input name="billing[last_name]" id="field-cart-contact-last-name" type="text" autocomplete="family-name" aria-required="true" class="form-control">
+                    <label for="field-cart-contact-last-name" class="control-label">Прізвище</label>
                   </div>
                   <? if ( class_exists( 'CB_Phone' ) ): ?>
                     <?= CB_Phone::field( [ 'name' => 'billing[phone]', 'id' => 'field-cart-contact-phone', 'label' => 'Телефон' ] ) ?>
@@ -208,8 +216,8 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                     </div>
                   <? endif ?>
                   <div class="form-group">
-                    <input name="billing[email]" id="field-cart-contact-email" type="email" inputmode="email" autocomplete="email" class="form-control">
-                    <label for="field-cart-contact-email" class="control-label">E-mail — для чеку і статусу (необов’язково)</label>
+                    <input name="billing[email]" id="field-cart-contact-email" type="email" inputmode="email" autocomplete="email" aria-required="true" class="form-control">
+                    <label for="field-cart-contact-email" class="control-label">E-mail — для чеку і статусу замовлення</label>
                     <? if ( $has_bf && \CandyBuffet\BlackFriday\Abandoned::enabled() && Settings::get( 'abandoned_note' ) ): ?>
                       <span class="cbbf-field-note"><?= esc_html( Settings::get( 'abandoned_note' ) ) ?></span>
                     <? endif ?>

@@ -706,3 +706,10 @@ add_action( 'wp_footer', function () {
   </script>
   <?php
 }, 100 );
+
+// Прізвища (покупця й отримувача), збережені в браузері для кошика (assets/checkout/checkout-fields.js), після замовлення більше не потрібне.
+add_action( 'wp_footer', function () {
+  if ( cb_ty_is_page() ) {
+    echo "<script>try{localStorage.removeItem('cb_checkout_last_name');localStorage.removeItem('cb_checkout_gift_last_name')}catch(e){}</script>\n";
+  }
+} );

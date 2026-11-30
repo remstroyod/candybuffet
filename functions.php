@@ -51,6 +51,7 @@ $sage_includes = [
   'lib/thank-you.php', // Сторінка «Дякуємо за замовлення»
   'lib/phone.php', // Телефон з кодом країни в кошику
   'lib/packs.php', // Фірмові пакети в кошику
+  'lib/checkout-fields.php', // Контактні дані в кошику: ім’я, прізвище, e-mail обов’язкові
 ];
 
 foreach ($sage_includes as $file) {
