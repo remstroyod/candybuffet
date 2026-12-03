@@ -238,7 +238,14 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                         'taxi'      => $has_bf ? (string) Settings::get( 'delivery_label_taxi' ) : 'за тарифом таксі',
                         'nv'        => $has_bf ? (string) Settings::get( 'delivery_label_nv' ) : $method['price'],
                       ];
+                      // Нова пошта безкоштовна від порогу / за промокодом — навіть якщо зараз обрано таксі
+                      $orig_text = ( $labels[ $method_key ] ?? '' ) !== '' ? $labels[ $method_key ] : $method['price'];
+                      $fs_state  = $state['free_shipping'] ?? [];
+                      if ( ! empty( $fs_state['enabled'] ) && ( ! empty( $fs_state['met'] ) || ! empty( $fs_state['reached'] ) ) ) {
+                        $labels['nv'] = 'Безкоштовно';
+                      }
                       $price_text = ( $labels[ $method_key ] ?? '' ) !== '' ? $labels[ $method_key ] : $method['price'];
+                      $is_free    = $price_text === 'Безкоштовно';
                       $title_text = $method_key === 'taxi' && mb_stripos( $method['title'], 'Києв' ) === false ? $method['title'] . ' (по Києву)' : $method['title'];
                       ?>
                       <div data-target="#delivery-method-<?= esc_attr( $method_key ) ?>" class="delivery-chooser__item radio">
@@ -247,7 +254,7 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                                  data-cbbf-delivery <?= checked( $active_method, $method_key, false ) ?>>
                           <span class="delivery-chooser__item-content">
                             <span class="delivery-chooser__item-label"><?= esc_html( $title_text ) ?></span>
-                            <span class="delivery-chooser__item-value" data-cbbf-delivery-price="<?= esc_attr( $method_key ) ?>"><?= esc_html( $price_text ) ?></span>
+                            <span class="delivery-chooser__item-value<?= $is_free ? ' is-free' : '' ?>" data-cbbf-delivery-price="<?= esc_attr( $method_key ) ?>" data-orig="<?= esc_attr( $orig_text ) ?>"><?= esc_html( $price_text ) ?></span>
                           </span>
                         </label>
                       </div>
