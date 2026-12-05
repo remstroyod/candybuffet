@@ -250,7 +250,12 @@
       });
 
       fetch(cfg.ajax, { method: 'POST', body: fd, credentials: 'same-origin' })
-        .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        // tolerant to PHP notices printed before the JSON (servers with display_errors on)
+        .then(function (r) { return r.text(); })
+        .then(function (t) {
+          var i = t.indexOf('{"success"');
+          try { return JSON.parse(i > 0 ? t.slice(i) : t); } catch (ex) { return { success: false }; }
+        })
         .then(function (r) {
           if (!r || !r.success) {
             var d = (r && r.data) || {};

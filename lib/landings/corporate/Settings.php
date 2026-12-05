@@ -34,6 +34,10 @@ final class Settings {
 	/** Image id: saved one, or the placeholder from assets/landings/corporate/placeholders. */
 	public static function image( string $name ): int {
 		$v = self::get( $name, '' );
+		// saved empty (the settings page was saved before a photo was chosen) → the placeholder from Defaults
+		if ( $v === '' || $v === null || $v === false || ( is_numeric( $v ) && ! get_post( (int) $v ) ) ) {
+			$v = Defaults::settings()[ $name ] ?? '';
+		}
 		if ( is_numeric( $v ) && (int) $v > 0 ) {
 			return (int) $v;
 		}

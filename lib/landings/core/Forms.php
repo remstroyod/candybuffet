@@ -48,6 +48,10 @@ final class Forms {
 	}
 
 	public static function submit(): void {
+		// PHP notices of other plugins printed before (display_errors on) would break the JSON — drop them
+		while ( ob_get_level() > 0 && ob_get_length() ) {
+			ob_end_clean();
+		}
 		$l    = Registry::get( sanitize_key( $_POST['landing'] ?? '' ) );
 		$form = sanitize_key( $_POST['form'] ?? '' );
 		$def  = $l ? ( $l->forms()[ $form ] ?? null ) : null;

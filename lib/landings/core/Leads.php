@@ -1,4 +1,10 @@
 <?php
+/**
+ * Landings: leads of all landings («Лендинги → Заявки», post type lnd_lead).
+ *
+ * The lead is FIRST stored on the site, then sent to KeyCRM (settings of its landing); if KeyCRM does not
+ * answer, the manager is notified (email / Telegram) and WP-Cron retries — no lead is lost.
+ */
 
 namespace CandyBuffet\Landings;
 
@@ -209,7 +215,7 @@ final class Leads {
 		}
 		update_post_meta( $id, '_lnd_attempts', max( 1, (int) get_post_meta( $id, '_lnd_attempts', true ) ) ); // no duplicate notification
 		self::process( $id );
-		wp_safe_redirect( wp_get_referer() ?: admin_url( Admin::MENU ) );
+		Admin::back( wp_get_referer() ?: admin_url( Admin::MENU ) );
 		exit;
 	}
 

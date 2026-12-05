@@ -221,7 +221,21 @@ final class Admin {
 		} elseif ( $l && $op === 'fill' && $l->page_id() ) {
 			$msg = $l->fill_placeholders( $l->page_id() ) ? 'filled' : 'nofill';
 		}
-		wp_safe_redirect( add_query_arg( 'lnd_msg', $msg, admin_url( self::MENU . '&page=lnd-service' ) ) );
+		self::back( add_query_arg( 'lnd_msg', $msg, admin_url( self::MENU . '&page=lnd-service' ) ) );
+	}
+
+	/**
+	 * Redirect back to the admin page. When something already printed output (PHP notices of other plugins on a
+	 * server with display_errors on), headers can't be sent — fall back to a link + JS/meta redirect.
+	 */
+	public static function back( string $url ): void {
+		if ( ! headers_sent() ) {
+			wp_safe_redirect( $url );
+			exit;
+		}
+		$u = esc_url( $url );
+		echo '<meta http-equiv="refresh" content="0;url=' . $u . '"><script>location.replace(' . wp_json_encode( $url ) . ');</script>'
+			. '<p style="font:14px sans-serif">Готово. <a href="' . $u . '">Повернутися до «Лендинги → Сервіс»</a></p>';
 		exit;
 	}
 

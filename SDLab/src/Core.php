@@ -173,9 +173,11 @@ class Core
     }
 
     /**
-     * prevent from being unserialized (which would create a second instance of it)
+     * prevent from being unserialized (which would create a second instance of it).
+     * Magic methods must be public since PHP 8 (a private __wakeup() raises a warning on every request).
      */
-    private function __wakeup()
+    public function __wakeup()
     {
+        throw new \LogicException('Cannot unserialize ' . static::class);
     }
 }

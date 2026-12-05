@@ -143,7 +143,12 @@ final class Thanks {
 			return;
 		}
 		$page = Registry::get( $id )->page_id();
-		wp_safe_redirect( $page ? get_permalink( $page ) : home_url( '/' ), 302, 'Landings' );
+		$to = $page ? (string) get_permalink( $page ) : home_url( '/' );
+		if ( headers_sent() ) { // output already started (notices with display_errors on) — redirect in the browser
+			echo '<script>location.replace(' . wp_json_encode( $to ) . ');</script>';
+			exit;
+		}
+		wp_safe_redirect( $to, 302, 'Landings' );
 		exit;
 	}
 
