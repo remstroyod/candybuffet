@@ -1,0 +1,121 @@
+@use '../base/vars' as *;
+
+// Floating messengers button (bottom right) and the mobile sticky CTA.
+.cbl-float {
+  position: fixed;
+  right: 34px;
+  bottom: 34px;
+  z-index: 10020;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  transition: bottom .3s;
+
+  @include mob {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border: 1px solid $gold;
+    border-radius: 50%;
+    background: $white;
+    color: $gold;
+    box-shadow: 0 8px 22px rgba(40, 41, 47, .12);
+    animation: cbl-pop .25s ease both;
+    transition: background .2s, color .2s;
+
+    &:hover {
+      background: $gold;
+      color: $white;
+    }
+
+    @include mob {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border: 0;
+    border-radius: 50%;
+    background: $gold;
+    color: $white;
+    box-shadow: 0 10px 26px rgba(40, 41, 47, .22);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+
+    .is-close {
+      display: none;
+    }
+
+    &[aria-expanded="true"] {
+      background: $graphite;
+
+      .is-open {
+        display: none;
+      }
+
+      .is-close {
+        display: block;
+      }
+    }
+
+    @include mob {
+      width: 58px;
+      height: 58px;
+    }
+  }
+}
+
+.cbl-sticky {
+  display: none;
+
+  @include mob {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10010;
+    display: block;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: $graphite;
+    transform: translateY(110%);
+    transition: transform .3s;
+
+    &.is-visible {
+      transform: none;
+    }
+
+    .cbl-btn {
+      min-height: 50px;
+    }
+  }
+}
+
+// floating button rises above the sticky bar
+body.cbl-sticky-on .cbl-float {
+  @include mob {
+    bottom: 92px;
+  }
+}

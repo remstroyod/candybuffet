@@ -94,6 +94,8 @@ function display_sidebar()
  * Theme assets
  */
 function assets() {
+  wp_enqueue_style( 'cb/fonts', 'https://fonts.googleapis.com/css?family=Montserrat:400,500|Oswald:400,500&subset=cyrillic&display=swap', [], null );
+
   wp_enqueue_style( 'sage/main', Assets\asset_path( 'styles/main.css' ) );
 
   wp_enqueue_style(

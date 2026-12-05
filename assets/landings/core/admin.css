@@ -1,0 +1,8 @@
+
+.acf-field.lnd-show { background: #f6f2ec; }
+.lnd-typo > .acf-label { display: none; }
+.lnd-status { display: inline-block; padding: 2px 8px; border-radius: 3px; background: #eee; font-size: 12px; }
+.lnd-status--sent { background: #e3f3e6; color: #1e6b33; }
+.lnd-status--retry, .lnd-status--new { background: #fff4d6; color: #7a5a00; }
+.lnd-status--failed { background: #fde7e7; color: #a12121; }
+.lnd-service td, .lnd-service th { vertical-align: top; }

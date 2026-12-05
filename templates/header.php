@@ -1,12 +1,7 @@
 <? use Roots\Sage\Assets; ?>
 
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5S6B9CC3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <header class="header">
-	<?php do_action( 'cbbf_header_bar' ); // плашка Black Friday (плагін cb-black-friday) ?>
+	<?php do_action( 'cbbf_header_bar' ); ?>
 	<?php get_template_part('templates/page-banner-top') ?>
 
     <div class="container">

@@ -1,0 +1,103 @@
+@use '../base/vars' as *;
+
+.cbl-trust {
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 55px;
+    border-top: 1px solid $line;
+    border-bottom: 1px solid $line;
+
+    @include mob {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 22px;
+    }
+  }
+
+  &__stat {
+    padding: 40px 0 44px 38px;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    & + & {
+      border-left: 1px solid $line-gold;
+    }
+
+    @include mob {
+      padding: 18px 0 18px 14px;
+
+      &:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      &:nth-child(n+3) {
+        border-top: 1px solid $line;
+      }
+    }
+  }
+
+  &__num {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--ff, $oswald);
+    @include fs(70px, 34px);
+    line-height: 1.05;
+    color: $gold;
+    white-space: nowrap;
+  }
+
+  &__suffix.is-star {
+    font-size: .6em;
+    margin-left: 10px;
+  }
+
+  &__label {
+    margin-top: 8px;
+    font-family: var(--ff, $montserrat);
+    @include fs(16px, 11px);
+    color: $text;
+  }
+
+  &__logos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    gap: 30px 40px;
+    margin-top: 75px;
+    padding: 70px 100px;
+    border: 1px solid $line;
+
+    &.is-single {
+      display: block;
+    }
+
+    @include tab {
+      grid-template-columns: repeat(4, 1fr);
+      padding: 40px;
+    }
+
+    @include mob {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+      padding: 18px;
+    }
+  }
+
+  &__logo img {
+    margin: 0 auto;
+    max-height: 72px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+  }
+
+  &__logos.is-single &__logo img {
+    max-height: none;
+    width: 100%;
+  }
+}

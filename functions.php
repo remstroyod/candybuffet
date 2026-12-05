@@ -52,6 +52,8 @@ $sage_includes = [
   'lib/phone.php', // Телефон з кодом країни в кошику
   'lib/packs.php', // Фірмові пакети в кошику
   'lib/checkout-fields.php', // Контактні дані в кошику: ім’я, прізвище, e-mail обов’язкові
+  'lib/gtm.php',             // Google Tag Manager
+  'lib/landings.php',        // Лендинги
 ];
 
 foreach ($sage_includes as $file) {
@@ -812,7 +814,7 @@ add_action('simplebasket_order/new_order', function ($order) {
     }
 
     if (headers_sent()) {
-        return; 
+        return;
     }
 
     $cookie_name  = 'akweb_ga4_last_order_id';
@@ -824,11 +826,11 @@ add_action('simplebasket_order/new_order', function ($order) {
     setcookie(
         $cookie_name,
         $cookie_value,
-        time() + 3600,          
+        time() + 3600,
         $path,
         $domain,
         is_ssl(),
-        false                   
+        false
     );
 }, 5);
 
@@ -860,7 +862,7 @@ add_action('wp_footer', function () {
                 const d = new Date();
                 d.setTime(d.getTime() + (expiryDays * 24 * 60 * 60 * 1000));
                 const expires = "expires=" + d.toUTCString();
-                
+
                 // JSON рядок з новими даними
                 const cookieValue = encodeURIComponent(JSON.stringify(newData));
                 document.cookie = cookieName + "=" + cookieValue + ";" + expires + ";path=/";
@@ -885,7 +887,7 @@ add_action('simplebasket_order/new_order', function ($order) {
 
         if (is_array($utm_data)) {
             $utm_keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid'];
-            
+
             foreach ($utm_keys as $key) {
                 if (!empty($utm_data[$key])) {
                     // Зберігаємо кожну знайдену мітку у відповідне мета-поле
@@ -936,7 +938,7 @@ add_action('add_meta_boxes', function() {
  */
 add_filter('manage_simplebasket_order_posts_columns', function($columns) {
     $new_columns = [];
-    
+
     foreach ($columns as $key => $title) {
         // Вставляємо новий стовпчик перед датою
         if ($key === 'date') {
@@ -944,12 +946,12 @@ add_filter('manage_simplebasket_order_posts_columns', function($columns) {
         }
         $new_columns[$key] = $title;
     }
-    
+
     // Якщо стовпчика 'date' немає, просто додаємо в кінець
     if (!isset($new_columns['utm_tags'])) {
         $new_columns['utm_tags'] = 'UTM Мітки';
     }
-    
+
     return $new_columns;
 });
 

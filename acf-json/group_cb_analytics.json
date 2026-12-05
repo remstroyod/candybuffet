@@ -1,0 +1,43 @@
+{
+    "key": "group_cb_analytics",
+    "title": "Аналітика",
+    "fields": [
+        {
+            "key": "field_cb_gtm_id",
+            "label": "Google Tag Manager ID",
+            "name": "gtm_id",
+            "type": "text",
+            "instructions": "Ідентифікатор контейнера GTM, напр. GTM-5S6B9CC3. Код підключається на всіх сторінках сайту (lib\/gtm.php). Порожньо — GTM вимкнено.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "GTM-5S6B9CC3",
+            "placeholder": "GTM-XXXXXXX",
+            "prepend": "",
+            "append": "",
+            "maxlength": 20
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "sdlab-theme-settings"
+            }
+        ]
+    ],
+    "menu_order": 100,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": 1,
+    "description": "",
+    "modified": 1796312000
+}

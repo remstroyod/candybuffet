@@ -1,0 +1,41 @@
+@use '../base/vars' as *;
+
+.cbl-about {
+  &__grid {
+    display: grid;
+    grid-template-columns: 6fr 7fr;
+    gap: 60px 80px;
+
+    @include tab {
+      gap: 40px;
+    }
+
+    @include mob {
+      display: block;
+    }
+  }
+
+  .cbl-title {
+    font-weight: 400;
+  }
+
+  &__body {
+    padding-top: 40px;
+
+    @include mob {
+      padding-top: 22px;
+    }
+  }
+
+  &__lead {
+    margin-bottom: 22px;
+    font-family: var(--ff, $montserrat);
+    @include fs(20px, 16px);
+    line-height: 1.75;
+    color: $graphite;
+
+    @include mob {
+      margin-bottom: 12px;
+    }
+  }
+}

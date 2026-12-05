@@ -1,0 +1,115 @@
+@use '../base/vars' as *;
+
+.cbl-occ {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 34px;
+    margin-top: 65px;
+
+    @include tab {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @include mob {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 24px;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    background: $white;
+    border: 1px solid #DCDCE5;
+    transition: box-shadow .25s, transform .25s;
+
+    @include hover {
+      box-shadow: 0 18px 40px rgba(40, 41, 47, .08);
+      transform: translateY(-3px);
+    }
+
+    &.is-accent {
+      background: $champagne;
+    }
+
+    @include mob {
+      flex-direction: row;
+    }
+  }
+
+  &__img {
+    display: block;
+    aspect-ratio: 393 / 281;
+    overflow: hidden;
+    background: #eee;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    @include mob {
+      width: 34%;
+      flex: 0 0 34%;
+      aspect-ratio: auto;
+      min-height: 96px;
+    }
+  }
+
+  &__card:hover &__img img {
+    transform: scale(1.04);
+  }
+
+  &__body {
+    display: block;
+    padding: 34px 34px 44px;
+
+    @include mob {
+      padding: 12px 14px;
+    }
+  }
+
+  &__num {
+    display: block;
+    font-family: $oswald;
+    font-size: 18px;
+    color: $gold;
+
+    @include mob {
+      font-size: 11px;
+    }
+  }
+
+  &__title {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--ff, $oswald);
+    @include fs(28px, 15px);
+    line-height: 1.07;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: $graphite;
+
+    @include mob {
+      margin-top: 4px;
+    }
+  }
+
+  &__text {
+    display: block;
+    margin-top: 14px;
+    font-family: var(--ff, $montserrat);
+    @include fs(16px, 11px);
+    line-height: 1.65;
+    color: $text;
+
+    @include mob {
+      margin-top: 4px;
+    }
+  }
+}

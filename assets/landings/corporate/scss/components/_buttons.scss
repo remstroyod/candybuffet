@@ -1,0 +1,196 @@
+@use '../base/vars' as *;
+
+// Buttons: Montserrat SemiBold 15, caps, letter-spacing 8%; the decorative line crosses the right edge.
+.cbl-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 0 60px;
+  margin-right: 50px;
+  border: 1px solid $gold;
+  border-radius: 0;
+  background: $gold;
+  color: $white;
+  font-family: var(--ff, $montserrat);
+  @include fs(15px, 13px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s, opacity .2s;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -50px;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, $white 50%, $gold 50%);
+    transition: right .25s, width .25s;
+    pointer-events: none;
+  }
+
+  @include hover {
+    background: #9a7a55;
+    border-color: #9a7a55;
+
+    &::after {
+      right: -60px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $graphite;
+    outline-offset: 3px;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $gold;
+
+    &::after {
+      background: $gold;
+    }
+
+    @include hover {
+      background: $gold;
+      color: $white;
+      border-color: $gold;
+    }
+  }
+
+  &--link {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: $gold;
+
+    &::after {
+      display: none;
+    }
+
+    @include hover {
+      background: none;
+      color: #8f714f;
+    }
+  }
+
+  &--block {
+    width: 100%;
+    margin-right: 0;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &.is-busy {
+    opacity: .6;
+    pointer-events: none;
+  }
+
+  &:disabled,
+  &.is-disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  &__ico {
+    flex: 0 0 auto;
+  }
+
+  // tablet: a bit tighter so two buttons fit side by side
+  @include tab {
+    padding: 0 60px 0 32px;
+  }
+
+  // mobile: full width, the line sits half inside / half outside the right edge,
+  // the text stays on one line (font shrinks on narrow screens, balanced wrap as a fallback)
+  @include mob {
+    width: calc(100% - 20px);
+    max-width: 100%;
+    min-height: 52px;
+    padding: 0 24px 0 10px;
+    margin-right: 20px;
+    font-size: var(--fs-m, clamp(11px, 3.55vw, 13px));
+    letter-spacing: .06em;
+    white-space: normal;
+    text-wrap: balance;
+
+    &::after {
+      right: -20px;
+      width: 40px;
+    }
+
+    @media (max-width: 359px) {
+      letter-spacing: .04em;
+    }
+
+    @include hover {
+      &::after {
+        right: -20px;
+      }
+    }
+
+    &--block {
+      width: 100%;
+      margin-right: 0;
+      padding: 0 12px;
+    }
+
+    &--link {
+      width: auto;
+      min-height: 0;
+      margin-right: 0;
+      padding: 0;
+      justify-content: center;
+    }
+  }
+}
+
+// round arrows (cases slider)
+.cbl-arrows {
+  display: flex;
+  gap: 14px;
+  flex: 0 0 auto;
+
+  @include mob {
+    display: none;
+  }
+}
+
+.cbl-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid $gold;
+  border-radius: 50%;
+  background: none;
+  color: $gold;
+  transition: background .2s, color .2s, opacity .2s;
+
+  @include hover {
+    background: $gold;
+    color: $white;
+  }
+
+  &:disabled {
+    border-color: $line;
+    color: #bbb;
+    cursor: default;
+    background: none;
+  }
+}

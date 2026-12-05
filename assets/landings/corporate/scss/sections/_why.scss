@@ -1,0 +1,194 @@
+@use '../base/vars' as *;
+
+.cbl-why {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 575px;
+    grid-template-areas: "head media" "list media";
+    grid-template-rows: auto 1fr;
+    gap: 0 100px;
+
+    @include tab {
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px;
+    }
+
+    @include mob {
+      display: block;
+    }
+  }
+
+  &__head {
+    grid-area: head;
+  }
+
+  &__media {
+    grid-area: media;
+
+    @include mob {
+      margin-top: 22px;
+    }
+  }
+
+  &__list {
+    grid-area: list;
+    margin-top: 55px;
+
+    @include mob {
+      margin-top: 22px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    gap: 26px;
+    padding: 32px 0;
+    border-bottom: 1px solid $line;
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include mob {
+      gap: 14px;
+      padding: 16px 0;
+    }
+  }
+
+  &__title {
+    font-family: var(--ff, $oswald);
+    @include fs(26px, 15px);
+    line-height: 1.2;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin-top: 10px;
+    font-family: var(--ff, $montserrat);
+    @include fs(16px, 12px);
+    line-height: 1.65;
+    color: $text;
+
+    @include mob {
+      margin-top: 4px;
+    }
+  }
+}
+
+.cbl-video {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: $graphite;
+  color: $white;
+
+  &[data-cbl-video] {
+    cursor: pointer;
+  }
+
+  @include mob {
+    aspect-ratio: 16 / 10;
+  }
+
+  &__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .85;
+  }
+
+  &__frame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(40, 41, 47, .7);
+    pointer-events: none;
+
+    @include mob {
+      display: none;
+    }
+  }
+
+  &__center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    background: radial-gradient(circle, rgba(40, 41, 47, .35), rgba(40, 41, 47, 0) 70%);
+  }
+
+  &__play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    height: 108px;
+    padding-left: 6px;
+    border-radius: 50%;
+    background: $gold;
+    color: $white;
+    transition: transform .25s;
+
+    @include mob {
+      width: 56px;
+      height: 56px;
+
+      .cbl-ico {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  &:hover &__play {
+    transform: scale(1.06);
+  }
+
+  &__title,
+  &__caption {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .55);
+  }
+
+  &__title {
+    font-family: $oswald;
+    font-size: 24px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+
+    @include mob {
+      font-size: 14px;
+    }
+  }
+
+  &__caption {
+    font-size: 14px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    opacity: .85;
+
+    @include mob {
+      display: none;
+    }
+  }
+
+  iframe,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+  }
+}

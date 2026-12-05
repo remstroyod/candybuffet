@@ -5,6 +5,7 @@ use Roots\Sage\Wrapper;
 <html <?php language_attributes(); ?>>
 <?php get_template_part('templates/head'); ?>
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 <?= do_shortcode('[shfs_body]') ?>
 <?php
 do_action('get_header');

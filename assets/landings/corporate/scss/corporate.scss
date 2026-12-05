@@ -1,0 +1,24 @@
+// Corporate landing «Корпоративні замовлення» — entry point.
+// Build: assets/corporate → npx gulp build (dist/corporate/corporate.css).
+@use 'base/vars';
+@use 'base/base';
+@use 'components/buttons';
+@use 'components/forms';
+@use 'components/slider';
+@use 'components/modals';
+@use 'components/floating';
+@use 'sections/header';
+@use 'sections/hero';
+@use 'sections/about';
+@use 'sections/trust';
+@use 'sections/occasions';
+@use 'sections/cases';
+@use 'sections/quiz';
+@use 'sections/how';
+@use 'sections/why';
+@use 'sections/reviews';
+@use 'sections/sample';
+@use 'sections/terms';
+@use 'sections/faq';
+@use 'sections/manager';
+@use 'sections/thanks';

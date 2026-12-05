@@ -1,0 +1,23 @@
+{
+  "name": "candybuffet-landings",
+  "private": true,
+  "description": "SCSS build of the landings: assets/landings/{id}/scss/{id}.scss → dist/landings/{id}/{id}.css (separate from the legacy Sage 8 gulp of the theme).",
+  "scripts": {
+    "build": "gulp build",
+    "watch": "gulp watch"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "gulp": "^5.0.0",
+    "gulp-postcss": "^10.0.0",
+    "gulp-sass": "^6.0.0",
+    "postcss": "^8.4.49",
+    "sass": "^1.83.0"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead",
+    "iOS >= 14"
+  ]
+}

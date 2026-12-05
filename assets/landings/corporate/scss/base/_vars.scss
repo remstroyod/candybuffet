@@ -1,0 +1,70 @@
+// Corporate landing — design tokens (mockup v3, desktop 1440 / mobile 390)
+
+$graphite: #28292F;
+$gold: #AE8C64;
+$gold-eyebrow: #BA985C;
+$lavender: #EAEAF7;
+$champagne: #F3E8D6;
+$text: #7A7C8B;
+$line: #E2E2EA;
+$line-gold: #D9C8B4;
+$white: #fff;
+$error: #C0392B;
+
+$oswald: 'Oswald', sans-serif;
+$montserrat: 'Montserrat', sans-serif;
+
+// Content box = the site header: from the left edge of the burger to the right edge of the cart.
+// The theme header: .container 760 (768–999) / 980 (1000–1239) / 1190 (≥1240), the burger and the cart
+// move outside the container from 1340px. See :root vars in base/_base.scss.
+$wrap: 1304px;
+$gutter: 10px;
+
+$bp-m: 767px;   // mobile
+$bp-t: 1100px;  // tablet / small laptop
+$bp-d: 768px;   // desktop from
+$bp-n: 991px;   // narrow tablet (portrait iPad): two-column blocks stack
+
+// Font size from the admin «Типографіка» (CSS variables), defaults from the mockup.
+@mixin fs($d, $m) {
+  font-size: var(--fs-d, $d);
+  @media (max-width: $bp-m) {
+    font-size: var(--fs-m, $m);
+  }
+}
+
+@mixin ff($family) {
+  font-family: var(--ff, $family);
+}
+
+@mixin mob {
+  @media (max-width: $bp-m) {
+    @content;
+  }
+}
+
+@mixin tab {
+  @media (max-width: $bp-t) {
+    @content;
+  }
+}
+
+@mixin narrow {
+  @media (max-width: $bp-n) {
+    @content;
+  }
+}
+
+@mixin desk {
+  @media (min-width: $bp-d) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}

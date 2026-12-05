@@ -1,0 +1,164 @@
+@use '../base/vars' as *;
+
+.cbl-ty {
+  padding: 110px 0 120px;
+  text-align: center;
+
+  @include mob {
+    padding: 44px 0 56px;
+  }
+
+  &__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 124px;
+    height: 124px;
+    border: 1px solid $gold;
+    border-radius: 50%;
+    color: $gold;
+
+    @include mob {
+      width: 72px;
+      height: 72px;
+
+      .cbl-ico {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  &__head {
+    margin-top: 50px;
+
+    .cbl-eyebrow {
+      margin-bottom: 22px;
+    }
+
+    @include mob {
+      margin-top: 26px;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+    padding: 18px 28px;
+    background: $white;
+    font-size: 17px;
+    font-weight: 600;
+
+    .cbl-ico {
+      color: $gold;
+    }
+
+    @include mob {
+      margin-top: 18px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+  }
+
+  &__sub {
+    margin: 80px 0 44px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: $gold;
+
+    @include mob {
+      margin: 36px 0 18px;
+      font-size: 11px;
+    }
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    text-align: left;
+
+    @include tab {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include mob {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  &__step {
+    padding: 28px 22px 36px;
+    background: $white;
+    border-top: 3px solid transparent;
+
+    &.is-current {
+      border-top-color: $gold;
+    }
+
+    @include mob {
+      padding: 16px 16px 18px;
+    }
+  }
+
+  &__num {
+    font-family: $oswald;
+    font-size: 48px;
+    line-height: 1;
+    color: $gold;
+
+    @include mob {
+      font-size: 28px;
+    }
+  }
+
+  &__title {
+    margin-top: 20px;
+    min-height: 2.4em;
+    font-family: $oswald;
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    @include mob {
+      margin-top: 8px;
+      min-height: 0;
+      font-size: 15px;
+    }
+  }
+
+  .cbl-badge {
+    margin-top: 14px;
+  }
+
+  &__text {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: $text;
+
+    @include mob {
+      margin-top: 8px;
+      font-size: 12px;
+    }
+  }
+
+  .cbl-note {
+    justify-content: flex-start;
+    margin-top: 26px;
+  }
+
+  .cbl-btns {
+    margin-top: 70px;
+
+    @include mob {
+      margin-top: 30px;
+    }
+  }
+}

@@ -1,0 +1,286 @@
+@use '../base/vars' as *;
+
+.cbl-manager {
+  background: $champagne;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 575px;
+    gap: 40px 100px;
+    align-items: start;
+
+    @include tab {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @include narrow {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 50px;
+    }
+
+    @include mob {
+      display: block;
+    }
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin-top: 44px;
+
+    @include mob {
+      gap: 16px;
+      margin-top: 22px;
+    }
+  }
+
+  &__photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 156px;
+    height: 156px;
+    flex: 0 0 auto;
+    padding: 8px;
+    border: 1px solid $gold;
+    border-radius: 50%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    @include mob {
+      width: 86px;
+      height: 86px;
+      padding: 5px;
+    }
+  }
+
+  &__nophoto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: $white;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: $gold;
+
+    @include mob {
+      background: #E9DCC6;
+      font-size: 7px;
+    }
+  }
+
+  &__name {
+    display: block;
+    font-family: var(--ff, $oswald);
+    @include fs(40px, 20px);
+    line-height: 1.15;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  &__pos {
+    display: block;
+    margin-top: 6px;
+    font-family: $oswald;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: $gold;
+
+    @include mob {
+      font-size: 12px;
+    }
+  }
+
+  &__quote {
+    position: relative;
+    margin-top: 44px;
+    padding-left: 44px;
+    font-family: var(--ff, $montserrat);
+    @include fs(20px, 13px);
+    line-height: 1.65;
+    font-style: italic;
+    color: $graphite;
+
+    @include mob {
+      margin-top: 22px;
+      padding-left: 28px;
+    }
+  }
+
+  &__q {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    color: $gold;
+
+    @include mob {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  // 5 messengers stay in one row down to the tablet width
+  &__contacts {
+    display: flex;
+    gap: 12px;
+    margin-top: 44px;
+
+    > li {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 105px;
+    }
+
+    @include tab {
+      gap: 10px;
+    }
+
+    @include mob {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+
+      > li {
+        max-width: none;
+      }
+      margin-top: 22px;
+    }
+  }
+
+  &__hours {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    font-size: 16px;
+    color: $text;
+
+    .cbl-ico {
+      color: $gold;
+    }
+
+    @include mob {
+      margin-top: 16px;
+      font-size: 12px;
+    }
+  }
+
+  &__form {
+    padding: 60px 58px 56px;
+    background: $white;
+
+    @include tab {
+      padding: 40px 30px;
+    }
+
+    @include mob {
+      margin-top: 22px;
+      padding: 22px 18px;
+    }
+
+    .cbl-btn {
+      margin-top: 34px;
+      min-width: 410px;
+
+      @include tab {
+        min-width: 0;
+        width: calc(100% - 50px);
+      }
+
+      @include mob {
+        width: calc(100% - 20px);
+        margin-top: 22px;
+      }
+    }
+  }
+
+  &__form-title {
+    font-family: $oswald;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    @include mob {
+      font-size: 20px;
+    }
+  }
+
+  &__form-text {
+    margin: 10px 0 4px;
+    font-size: 15px;
+    color: $text;
+
+    @include mob {
+      font-size: 11px;
+    }
+  }
+
+  &__privacy {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: $text;
+
+    a {
+      text-decoration: underline;
+    }
+
+    @include mob {
+      margin-top: 14px;
+      font-size: 9px;
+    }
+  }
+}
+
+.cbl-mbtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 78px;
+  border: 1px solid $gold;
+  color: $gold;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transition: background .2s, color .2s;
+
+  @include hover {
+    background: $gold;
+    color: $white;
+  }
+
+  @include tab {
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+
+  @include mob {
+    width: auto;
+    height: 60px;
+    font-size: 8px;
+    gap: 6px;
+
+    .cbl-ico {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

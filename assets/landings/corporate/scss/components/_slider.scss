@@ -1,0 +1,79 @@
+@use '../base/vars' as *;
+
+// Light scroll-snap slider (cases, reviews): desktop — 3 per view, mobile — 1 with swipe and dots.
+.cbl-slider {
+  position: relative;
+  margin-top: 65px;
+
+  @include mob {
+    margin-top: 28px;
+  }
+
+  &__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * 30px) / 3);
+    gap: 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > * {
+      scroll-snap-align: start;
+    }
+
+    @include tab {
+      grid-auto-columns: calc((100% - 20px) / 2);
+      gap: 20px;
+    }
+
+    @include mob {
+      grid-auto-columns: 100%;
+      gap: 14px;
+    }
+  }
+
+  // «Більше кейсів / відгуків»: all items as a grid
+  &.is-expanded &__track {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: visible;
+
+    @include tab {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mob {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.cbl-dots {
+  display: none;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+
+  @include mob {
+    display: flex;
+  }
+
+  span {
+    width: 8px;
+    height: 2px;
+    background: #D3D3DB;
+    transition: width .2s, background .2s;
+
+    &.is-active {
+      width: 22px;
+      background: $gold;
+    }
+  }
+}

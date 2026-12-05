@@ -1,0 +1,372 @@
+@use 'vars' as *;
+
+// Everything is scoped to .cbl so the site styles (main.css) and the landing don't collide.
+// Resets use :where() (zero specificity) so any component class wins over them.
+.cbl {
+  font-family: $montserrat;
+  color: $graphite;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:where(.cbl, .cbl-modal, .cbl-float, .cbl-sticky, .cbl-header) {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(ul, ol) {
+    list-style: none;
+  }
+
+  :where(fieldset) {
+    border: 0;
+    min-width: 0;
+  }
+
+  :where(img) {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :where(button) {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+// desktop line breaks are tuned for 1440 — below the laptop width text wraps naturally
+.lnd-br-d {
+  @include tab {
+    display: none;
+  }
+}
+
+.lnd-br-m {
+  @include desk {
+    display: none;
+  }
+}
+
+// --cbl-cont: header .container width, --cbl-pl / --cbl-pr: from its edges to the burger / the cart icon.
+// --cbl-sbw (scrollbar width) is set by corporate.js, so full-bleed blocks line up with the centred container.
+:root {
+  --cbl-cont: calc(100vw - var(--cbl-sbw, 0px));
+  --cbl-pl: 10px;
+  --cbl-pr: 15px;
+
+  @media (min-width: 768px) {
+    --cbl-cont: 760px;
+    --cbl-pr: 20px;
+  }
+
+  @media (min-width: 1000px) {
+    --cbl-cont: 980px;
+    --cbl-pl: 10px;
+    --cbl-pr: 19px;
+  }
+
+  @media (min-width: 1240px) {
+    --cbl-cont: 1190px;
+    --cbl-pl: 8px;
+  }
+
+  @media (min-width: 1340px) {
+    --cbl-cont: #{$wrap};
+    --cbl-pl: 0px;
+    --cbl-pr: 0px;
+  }
+}
+
+.cbl-wrap {
+  width: var(--cbl-cont);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--cbl-pr) 0 var(--cbl-pl);
+}
+
+.cbl-sec {
+  padding: 120px 0;
+  scroll-margin-top: 90px;
+
+  @include tab {
+    padding: 90px 0;
+  }
+
+  @include mob {
+    padding: 56px 0;
+    scroll-margin-top: 64px;
+  }
+
+  &--lav {
+    background: $lavender;
+  }
+
+  &--champ {
+    background: $champagne;
+  }
+}
+
+// Two blocks on the same background in a row (about → trust, quiz → how, sample → terms…): the next one
+// has its own top padding, so the first drops its bottom one — no double gap. Works for any block order.
+.cbl-sec--lav:has(+ .cbl-sec--lav),
+.cbl-sec:not(.cbl-sec--lav):not(.cbl-sec--champ):not(.cbl-manager):has(+ .cbl-sec:not(.cbl-sec--lav):not(.cbl-sec--champ):not(.cbl-manager)) {
+  padding-bottom: 0;
+}
+
+// section heading: eyebrow + title
+.cbl-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  margin-bottom: 18px;
+  font-family: var(--ff, $oswald);
+  @include fs(22px, 16px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: $gold-eyebrow;
+  text-transform: uppercase;
+
+  &::after {
+    content: "";
+    width: 135px;
+    height: 2px;
+    background: $gold;
+    flex: 0 0 auto;
+  }
+
+  @include mob {
+    gap: 22px;
+    margin-bottom: 10px;
+
+    &::after {
+      width: 80px;
+      height: 1px;
+    }
+  }
+
+  &--center {
+    justify-content: center;
+  }
+}
+
+.cbl-title {
+  font-family: var(--ff, $oswald);
+  @include fs(45px, 26px);
+  line-height: 1.15;
+  font-weight: 500;
+  color: $graphite;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.cbl-text {
+  font-family: var(--ff, $montserrat);
+  @include fs(18px, 14px);
+  line-height: 1.67;
+  color: $text;
+
+  p + p {
+    margin-top: 1em;
+  }
+}
+
+.cbl-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 60px;
+  font-size: 17px;
+  font-style: italic;
+  color: $text;
+
+  &::before {
+    content: "";
+    width: 42px;
+    height: 2px;
+    background: $gold;
+    flex: 0 0 auto;
+  }
+
+  &--plain::before {
+    display: none;
+  }
+
+  @include mob {
+    margin-top: 24px;
+    font-size: 12px;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.cbl-headrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+
+  @include mob {
+    display: block;
+  }
+}
+
+.cbl-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 65px;
+
+  @include mob {
+    margin-top: 28px;
+  }
+}
+
+.cbl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 80px;
+  margin-top: 40px;
+
+  &--center {
+    justify-content: center;
+  }
+
+  @include mob {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 28px;
+  }
+}
+
+// round icon in a gold circle
+.cbl-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border: 1px solid $gold;
+  border-radius: 50%;
+  color: $gold;
+
+  .cbl-ico {
+    width: 24px;
+    height: 24px;
+  }
+
+  @include mob {
+    width: 42px;
+    height: 42px;
+
+    .cbl-ico {
+      width: 19px;
+      height: 19px;
+    }
+  }
+}
+
+.cbl-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid $gold;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: $gold;
+
+  @include mob {
+    padding: 4px 7px;
+    font-size: 9px;
+  }
+}
+
+.cbl-dashlist {
+  font-family: var(--ff, $montserrat);
+  @include fs(17px, 13px);
+  line-height: 1.45;
+  color: $text;
+
+  li {
+    position: relative;
+    padding-left: 32px;
+
+    & + li {
+      margin-top: 20px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: 17px;
+      height: 1px;
+      background: $gold;
+    }
+
+    @include mob {
+      padding-left: 24px;
+
+      & + li {
+        margin-top: 10px;
+      }
+
+      &::before {
+        width: 12px;
+      }
+    }
+  }
+
+  a {
+    color: $gold;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .cbl-ext {
+    display: inline-block;
+    margin-left: 4px;
+    color: $gold;
+    vertical-align: middle;
+  }
+}
+
+// [hidden] must win over display:flex/grid of the components (modals and floating items live outside .cbl)
+[class^="cbl-"][hidden],
+[class*=" cbl-"][hidden] {
+  display: none !important;
+}
+
+// honeypot
+.cbl-hp {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.cbl-req,
+.cbl-field__label i {
+  color: $error;
+  font-style: normal;
+}

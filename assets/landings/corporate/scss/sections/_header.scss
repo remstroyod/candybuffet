@@ -1,0 +1,80 @@
+@use '../base/vars' as *;
+
+// The site header is reused; the landing replaces the top menu with anchors (Сценарії, Кейси, …).
+.cbl-header {
+  .header__socials {
+    display: none;
+  }
+
+  .cbl-header__menu {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+
+    .menu-item {
+      margin: 0;
+      padding: 0;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    a {
+      font-family: $montserrat;
+      font-size: 15px;
+      font-weight: 500;
+      color: $graphite;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color .2s;
+
+      &:hover,
+      &.is-active {
+        color: $gold;
+      }
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    @include tab {
+      gap: 20px;
+
+      a {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      display: none;
+    }
+  }
+
+  .header__contacts-link {
+    color: inherit;
+  }
+}
+
+@include mob {
+  .cbl-header .header__contacts {
+    display: none;
+  }
+}
+
+.cbl-header__call {
+  display: none;
+  align-items: center;
+  margin-right: 14px;
+  color: $graphite;
+
+  @include mob {
+    display: inline-flex;
+  }
+}

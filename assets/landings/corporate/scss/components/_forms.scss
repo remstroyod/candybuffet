@@ -1,0 +1,258 @@
+@use '../base/vars' as *;
+
+// Field with only the bottom line; the label works as a placeholder and moves up when filled.
+.cbl-field {
+  position: relative;
+  display: block;
+  margin: 0 0 8px;
+  padding-top: 18px;
+
+  &__input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 1px solid #D8D8DF;
+    border-radius: 0;
+    background: transparent;
+    color: $graphite;
+    font-family: $montserrat;
+    font-size: 17px;
+    outline: none;
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color .2s;
+
+    &:focus {
+      border-bottom-color: $gold;
+    }
+  }
+
+  textarea.cbl-field__input {
+    height: auto;
+    min-height: 96px;
+    padding-top: 12px;
+    resize: vertical;
+  }
+
+  select.cbl-field__input {
+    padding-right: 32px;
+    cursor: pointer;
+  }
+
+  &__label {
+    position: absolute;
+    left: 4px;
+    top: 30px;
+    font-size: 17px;
+    line-height: 1.4;
+    color: $text;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: transform .2s, color .2s, top .2s;
+  }
+
+  &__input:focus + &__label,
+  input.cbl-field__input:not([type="date"]):not(:placeholder-shown) + &__label,
+  textarea.cbl-field__input:not(:placeholder-shown) + &__label,
+  &--select.has-value &__label,
+  &--date.has-value &__label,
+  &--date &__input:focus + &__label {
+    top: 0;
+    transform: scale(.78);
+    color: $gold;
+  }
+
+  &__chev {
+    position: absolute;
+    right: 4px;
+    top: 32px;
+    color: $graphite;
+    pointer-events: none;
+  }
+
+  &--date .cbl-field__input {
+    color: transparent;
+  }
+
+  &--date.has-value .cbl-field__input,
+  &--date .cbl-field__input:focus {
+    color: $graphite;
+  }
+
+  &--date input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__hint {
+    display: block;
+    min-height: 0;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: $error;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &.is-invalid &__input {
+    border-bottom-color: $error;
+  }
+
+  @include mob {
+    &__input,
+    &__label {
+      font-size: 15px;
+    }
+
+    &__input {
+      height: 42px;
+    }
+
+    &__label {
+      top: 28px;
+    }
+  }
+}
+
+// radio pills
+.cbl-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--ff, $montserrat);
+  @include fs(16px, 14px);
+
+  &--grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+
+    @include tab {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mob {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+}
+
+.cbl-opt {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 1px solid #DCDCE3;
+    background: $white;
+    line-height: 1.25;
+    color: $graphite;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+
+  @include hover {
+    span {
+      border-color: $gold;
+    }
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid $gold;
+    outline-offset: 2px;
+  }
+
+  input:checked + span {
+    background: $gold;
+    border-color: $gold;
+    color: $white;
+  }
+
+  &--big span {
+    min-height: 88px;
+    padding: 16px 22px;
+    font-size: 1.06em;
+
+    @include mob {
+      min-height: 48px;
+      padding: 10px 16px;
+    }
+  }
+
+  &__dot {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    border: 1px solid #BDBDC6;
+    border-radius: 50%;
+  }
+
+  input:checked + span .cbl-opt__dot {
+    border-color: $white;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      background: $white;
+    }
+  }
+}
+
+.cbl-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 16px;
+  border: 1px dashed $gold;
+  color: $gold;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &.has-file {
+    border-style: solid;
+    background: #FBF8F3;
+  }
+}
+
+.cbl-form__error {
+  margin-top: 14px;
+  color: $error;
+  font-size: 14px;
+}

@@ -1,0 +1,85 @@
+@use '../base/vars' as *;
+
+.cbl-terms {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 65px;
+
+    @include mob {
+      display: block;
+      margin-top: 22px;
+    }
+  }
+
+  &__col {
+    padding: 0 40px 0 50px;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    & + & {
+      border-left: 1px solid $line-gold;
+    }
+
+    @include mob {
+      padding: 22px 0;
+
+      & + & {
+        border-left: 0;
+        border-top: 1px solid $line;
+      }
+
+      &:first-child {
+        padding-top: 0;
+      }
+    }
+
+    .cbl-circle {
+      @include mob {
+        float: left;
+        margin-right: 12px;
+      }
+    }
+  }
+
+  &__title {
+    margin: 30px 0 30px;
+    font-family: var(--ff, $oswald);
+    @include fs(30px, 18px);
+    line-height: 1.2;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: $graphite;
+
+    @include mob {
+      margin: 8px 0 22px;
+      line-height: 26px;
+    }
+  }
+
+  .cbl-dashlist {
+    clear: both;
+  }
+
+  &__badge {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: $lavender;
+    font-size: 15px;
+    font-weight: 600;
+    color: $graphite;
+
+    b {
+      color: $gold;
+    }
+
+    @include mob {
+      margin-top: 14px;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+  }
+}

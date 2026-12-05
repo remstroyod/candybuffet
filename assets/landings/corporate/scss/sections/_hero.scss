@@ -1,0 +1,180 @@
+@use '../base/vars' as *;
+
+.cbl-hero {
+  display: grid;
+  grid-template-columns: 58fr 42fr;
+  min-height: 920px;
+  background: $lavender;
+
+  @include tab {
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+  }
+
+  @include narrow {
+    display: block;
+  }
+
+  &__main {
+    display: flex;
+    align-items: center;
+    // left edge = the header burger: (viewport − container) / 2 + offset
+    --cbl-left: calc(max(0px, (100vw - var(--cbl-sbw, 0px) - var(--cbl-cont)) / 2) + var(--cbl-pl));
+    padding: 90px 30px 90px var(--cbl-left);
+
+    @include tab {
+      padding: 60px 24px 60px var(--cbl-left);
+    }
+
+    @include narrow {
+      padding: 50px var(--cbl-left) 60px;
+    }
+
+    @include mob {
+      padding: 22px var(--cbl-pr) 34px var(--cbl-pl);
+    }
+  }
+
+  &__inner {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+  }
+
+  &__title {
+    font-family: var(--ff, $oswald);
+    @include fs(64px, 26px);
+    line-height: 1.02;
+  }
+
+  &__text {
+    margin-top: 34px;
+    font-family: var(--ff, $montserrat);
+    @include fs(22px, 14px);
+    line-height: 1.6;
+    color: $text;
+
+    @include mob {
+      margin-top: 16px;
+    }
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 30px;
+    margin-top: 50px;
+    font-family: var(--ff, $montserrat);
+    @include fs(16px, 11px);
+    line-height: 1.45;
+    font-weight: 500;
+    color: $graphite;
+
+    @include mob {
+      gap: 16px 12px;
+      margin-top: 24px;
+    }
+  }
+
+  &__fact {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    @include mob {
+      gap: 8px;
+    }
+  }
+
+  // mockup: both buttons in one row. Between them: the 50px right margin of a button (its decorative line)
+  // + 40px; the last button may let its line run into the column padding.
+  &__btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 40px;
+    margin-top: 60px;
+
+    @include desk {
+      .cbl-btn:last-child {
+        margin-right: 0;
+      }
+    }
+
+    // laptops 1240–1439: a bit narrower so the row still fits
+    @media (min-width: $bp-d) and (max-width: 1439px) {
+      .cbl-btn {
+        padding: 0 56px 0 36px;
+      }
+    }
+
+    @include mob {
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+    }
+  }
+
+  &__note {
+    margin-top: 28px;
+    font-size: 14px;
+    color: $text;
+
+    @include mob {
+      margin-top: 14px;
+      font-size: 11px;
+    }
+  }
+
+  &__media {
+    position: relative;
+    min-height: 100%;
+    background: #E9DFD3;
+
+    @include narrow {
+      min-height: 0;
+      height: 560px;
+    }
+
+    @include mob {
+      height: 360px;
+    }
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cbl-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 70px;
+  font-size: 16px;
+  color: $graphite;
+
+  a {
+    font-weight: 600;
+  }
+
+  &__sep {
+    width: 36px;
+    height: 1px;
+    background: $gold;
+  }
+
+  @include mob {
+    gap: 12px;
+    margin-bottom: 28px;
+    font-size: 11px;
+
+    &__sep {
+      width: 22px;
+    }
+  }
+}
