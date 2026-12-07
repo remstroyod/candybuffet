@@ -25,13 +25,30 @@ final class View {
 				continue;
 			}
 			$row['_i'] = $i;
-			$out[]     = $row;
+			$out[]     = self::only_visible( $row );
 		}
 		if ( ! $page_id ) {
 			self::$sections = $out;
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Rows of the repeaters (cards, cases, questions…) switched off by «Показувати» are dropped — everywhere at once:
+	 * the section, counts («Більше кейсів», slider arrows) and the FAQ schema. Rows without the switch are shown.
+	 */
+	private static function only_visible( array $row ): array {
+		foreach ( $row as $k => $v ) {
+			if ( ! is_array( $v ) || ! $v || ! isset( $v[0] ) || ! is_array( $v[0] ) ) {
+				continue;
+			}
+			$row[ $k ] = array_values( array_filter( $v, static function ( $r ) {
+				return ! is_array( $r ) || ! array_key_exists( 'visible', $r ) || $r['visible'] === null || (bool) $r['visible'];
+			} ) );
+		}
+
+		return $row;
 	}
 
 	public static function has( string $layout ): bool {

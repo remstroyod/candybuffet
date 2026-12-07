@@ -1,4 +1,13 @@
 <?php
+/**
+ * Corporate landing: ACF fields (ACF Pro 5.7 compatible).
+ *
+ * - page group: Flexible Content `sections` — every block of the mockup is a layout (drag to reorder,
+ *   «Показувати на сайті» switch, «Типографіка» accordion) + anchor menu of the header.
+ *   Keys keep the 'field_cbl_' prefix of the first version — saved content stays.
+ * - settings(): design settings of the landing (contacts, fonts, pop-up, floating elements, «Дякуємо»);
+ *   KeyCRM / notifications / analytics / form texts are added by the core (lib/landings/core/Admin.php).
+ */
 
 namespace CandyBuffet\Landings\Corporate;
 
@@ -83,6 +92,20 @@ final class Fields {
 
 	private static function tab( string $label ): array {
 		return [ 'type' => 'tab', 'label' => $label, 'name' => '', 'placement' => 'top' ];
+	}
+
+	/** «Показувати» of one repeater row (card, case, question): off — the row is kept but not shown on the site. */
+	private static function visible( int $width = 20 ): array {
+		return [
+			'name'          => 'visible',
+			'label'         => 'Показувати',
+			'type'          => 'true_false',
+			'ui'            => 1,
+			'ui_on_text'    => 'Так',
+			'ui_off_text'   => 'Ні',
+			'default_value' => 1,
+			'wrapper'       => [ 'width' => $width, 'class' => 'lnd-visible' ],
+		];
 	}
 
 	private static function show(): array {
@@ -190,24 +213,26 @@ final class Fields {
 					self::text( 'num', 'Номер', '', [ 'wrapper' => [ 'width' => 15 ] ] ),
 					self::area( 'title', 'Назва', '', 2, [ 'wrapper' => [ 'width' => 40 ], 'instructions' => '' ] ),
 					self::area( 'text', 'Опис', '', 2, [ 'wrapper' => [ 'width' => 45 ], 'instructions' => '' ] ),
-					self::image( 'image', 'Фото', [ 'wrapper' => [ 'width' => 30 ] ] ),
-					self::text( 'reason', 'Привід у квізі', '', [ 'wrapper' => [ 'width' => 40 ], 'instructions' => 'Точно як варіант кроку 1 квізу (напр. «Команді»).' ] ),
-					[ 'name' => 'accent', 'label' => 'Виділити (шампань)', 'type' => 'true_false', 'ui' => 1, 'wrapper' => [ 'width' => 30 ] ],
-				] ),
+					self::image( 'image', 'Фото', [ 'wrapper' => [ 'width' => 25 ] ] ),
+					self::text( 'reason', 'Привід у квізі', '', [ 'wrapper' => [ 'width' => 35 ], 'instructions' => 'Точно як варіант кроку 1 квізу (напр. «Команді»).' ] ),
+					[ 'name' => 'accent', 'label' => 'Виділити (шампань)', 'type' => 'true_false', 'ui' => 1, 'wrapper' => [ 'width' => 20 ] ],
+					self::visible(),
+				], [ 'button_label' => 'Додати картку' ] ),
 			], self::head_typo( [ 'card_title' => [ 'Назва картки', 'Oswald 28 / 15 px' ], 'card_text' => [ 'Опис картки', 'Montserrat 16 / 11 px' ] ] ) ) ],
 
 			'cases'     => [ 'label' => '05 · Кейси', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['cases'] ), [
 				self::repeater( 'items', 'Кейси (desktop — по 3 зі стрілками, mobile — свайп)', [
-					self::text( 'case_id', 'ID кейсу (для менеджера)', '', [ 'wrapper' => [ 'width' => 25 ], 'instructions' => 'Латиницею: vidi' ] ),
-					self::text( 'client', 'Клієнт', '', [ 'wrapper' => [ 'width' => 35 ] ] ),
-					self::text( 'industry', 'Сфера', '', [ 'wrapper' => [ 'width' => 40 ] ] ),
+					self::text( 'case_id', 'ID кейсу (для менеджера)', '', [ 'wrapper' => [ 'width' => 22 ], 'instructions' => 'Латиницею: vidi' ] ),
+					self::text( 'client', 'Клієнт', '', [ 'wrapper' => [ 'width' => 29 ] ] ),
+					self::text( 'industry', 'Сфера', '', [ 'wrapper' => [ 'width' => 29 ] ] ),
+					self::visible(),
 					[ 'name' => 'images', 'label' => 'Фото (1–2)', 'type' => 'gallery', 'return_format' => 'id', 'preview_size' => 'thumbnail', 'max' => 2 ],
 					self::area( 'task', 'Задача', '', 2, [ 'wrapper' => [ 'width' => 50 ], 'instructions' => '' ] ),
 					self::area( 'solution', 'Рішення', '', 2, [ 'wrapper' => [ 'width' => 50 ], 'instructions' => '' ] ),
 					self::text( 'qty', 'Тираж', '', [ 'wrapper' => [ 'width' => 33 ] ] ),
 					self::text( 'days', 'Термін', '', [ 'wrapper' => [ 'width' => 33 ] ] ),
 					self::text( 'price', 'Ціна, грн / подарунок', '', [ 'wrapper' => [ 'width' => 34 ] ] ),
-				] ),
+				], [ 'button_label' => 'Додати кейс' ] ),
 				self::text( 'btn_case', 'Кнопка в картці (відкриває квіз з ID кейсу)', $d['cases']['btn_case'] ),
 				self::text( 'btn_more', 'Кнопка «Більше кейсів»', $d['cases']['btn_more'], [ 'wrapper' => [ 'width' => 40 ] ] ),
 				[ 'name' => 'more_url', 'label' => 'Посилання «Більше кейсів»', 'type' => 'url', 'wrapper' => [ 'width' => 60 ], 'instructions' => 'Порожньо — кнопка показує решту кейсів сіткою на цій же сторінці (якщо їх більше 3).' ],
@@ -307,7 +332,8 @@ final class Fields {
 				self::area( 'text', 'Текст під заголовком', $d['faq']['text'], 2 ),
 				self::text( 'btn', 'Кнопка (до форми менеджера)', $d['faq']['btn'] ),
 				self::repeater( 'items', 'Питання (перетягуйте для зміни порядку; schema.org FAQPage оновлюється автоматично)', [
-					self::text( 'q', 'Питання' ),
+					self::text( 'q', 'Питання', '', [ 'wrapper' => [ 'width' => 80 ] ] ),
+					self::visible(),
 					self::area( 'a', 'Відповідь', '', 3 ),
 				], [ 'button_label' => 'Додати питання' ] ),
 			], self::head_typo( [ 'question' => [ 'Питання', 'Oswald 22 / 13 px' ], 'answer' => [ 'Відповідь', 'Montserrat 17 / 13 px' ] ] ) ) ],

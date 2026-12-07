@@ -24,13 +24,16 @@
     flex-direction: column;
     background: $white;
     border: 1px solid #DCDCE5;
-    transition: box-shadow .25s, transform .25s;
+    transition: background-color .25s, box-shadow .25s, transform .25s;
 
+    // champagne on hover for every card; «Виділити шампань» in the admin keeps it on all the time
     @include hover {
+      background: $champagne;
       box-shadow: 0 18px 40px rgba(40, 41, 47, .08);
       transform: translateY(-3px);
     }
 
+    &:focus-visible,
     &.is-accent {
       background: $champagne;
     }
