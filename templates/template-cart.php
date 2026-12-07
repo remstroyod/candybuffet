@@ -28,7 +28,8 @@ foreach ( array_keys( $cart->get_items() ) as $pid ) {
 $active_method = $has_bf ? CartState::delivery() : null;
 $order_for     = $has_bf ? CartState::order_for() : 'self';
 // Фірмові пакети — lib/packs.php; ціну в суму замовлення додає кошик (cb-black-friday), тому блок лише разом з ним.
-$selected_pack = $has_bf ? CB_Packs::selected() : null;
+$pack_choice   = $has_bf ? CB_Packs::choice() : []; // [ key => qty ] — several sizes possible
+$selected_pack = $pack_choice ? true : null;
 $packs         = $has_bf ? CB_Packs::all() : [];
 $gateways      = apply_filters( 'simplebasket/gateways', [] );
 $card_max      = $has_bf ? (int) Settings::get( 'card_text_max' ) : 200;
@@ -86,31 +87,45 @@ $f             = static fn( string $n ) => $fragments[ $n ] ?? '';
                 <? if ( $packs ): ?>
                   <div class="cart-box__widget cbbf-packs" id="cart-photo-packs">
                     <div class="cart-box__widget-title"><?= esc_html( CB_Packs::title() ) ?></div>
-                    <div class="cbbf-packs__list">
-                      <label class="cbbf-pack radio">
-                        <input type="radio" name="extras[pack]" value="none" data-cbbf-pack <?= checked( $selected_pack, null, false ) ?>>
-                        <span class="cbbf-pack__content">
-                          <span class="cbbf-pack__image cbbf-pack__image--none" aria-hidden="true"></span>
-                          <span class="cbbf-pack__label">Без пакета</span>
-                          <span class="cbbf-pack__price">0&nbsp;₴</span>
-                        </span>
-                      </label>
-                      <? foreach ( $packs as $p ): ?>
-                        <label class="cbbf-pack radio">
-                          <input type="radio" name="extras[pack]" value="<?= (int) $p['key'] ?>" data-cbbf-pack
-                                 data-label="<?= esc_attr( $p['label'] ) ?>" <?= checked( $selected_pack && $selected_pack['key'] === $p['key'], true, false ) ?>>
+                    <? /* several sizes, each with its own amount (CB_Packs::SESSION); «Без пакета» clears the choice */ ?>
+                    <div class="cbbf-packs__list" data-cbbf-packs>
+                      <input type="hidden" name="extras[packs_sent]" value="1">
+                      <div class="cbbf-pack">
+                        <label class="cbbf-pack__card">
+                          <input type="checkbox" value="none" data-cbbf-pack <?= checked( ! $pack_choice, true, false ) ?>>
                           <span class="cbbf-pack__content">
-                            <span class="cbbf-pack__image">
-                              <? if ( $p['image'] ): ?>
-                                <img src="<?= esc_url( $p['image'] ) ?>" alt="<?= esc_attr( $p['label'] ) ?>" loading="lazy" width="120" height="120">
-                              <? else: ?>
-                                <span class="cbbf-pack__placeholder">Фото</span>
-                              <? endif ?>
-                            </span>
-                            <span class="cbbf-pack__label"><?= esc_html( $p['label'] ) ?></span>
-                            <span class="cbbf-pack__price"><?= esc_html( Settings::money( $p['price'] ) ) ?></span>
+                            <span class="cbbf-pack__image cbbf-pack__image--none" aria-hidden="true"></span>
+                            <span class="cbbf-pack__label">Без пакета</span>
+                            <span class="cbbf-pack__price">0&nbsp;₴</span>
                           </span>
                         </label>
+                      </div>
+                      <? foreach ( $packs as $p ):
+                        $qty = (int) ( $pack_choice[ $p['key'] ] ?? 0 ); ?>
+                        <div class="cbbf-pack" data-cbbf-pack-item="<?= (int) $p['key'] ?>">
+                          <label class="cbbf-pack__card">
+                            <input type="checkbox" value="<?= (int) $p['key'] ?>" data-cbbf-pack
+                                   data-label="<?= esc_attr( $p['label'] ) ?>" <?= checked( $qty > 0, true, false ) ?>>
+                            <span class="cbbf-pack__content">
+                              <span class="cbbf-pack__image">
+                                <? if ( $p['image'] ): ?>
+                                  <img src="<?= esc_url( $p['image'] ) ?>" alt="<?= esc_attr( $p['label'] ) ?>" loading="lazy" width="120" height="120">
+                                <? else: ?>
+                                  <span class="cbbf-pack__placeholder">Фото</span>
+                                <? endif ?>
+                              </span>
+                              <span class="cbbf-pack__label"><?= esc_html( $p['label'] ) ?></span>
+                              <span class="cbbf-pack__price"><?= esc_html( Settings::money( $p['price'] ) ) ?></span>
+                            </span>
+                          </label>
+                          <div class="cbbf-stepper cbbf-pack__qty" data-cbbf-pack-stepper <?= $qty ? '' : 'hidden' ?>>
+                            <button type="button" class="cbbf-stepper__btn" data-cbbf-pack-step="-1" aria-label="Менше: <?= esc_attr( $p['label'] ) ?>">−</button>
+                            <input type="number" class="cbbf-stepper__input" name="extras[packs][<?= (int) $p['key'] ?>]"
+                                   value="<?= max( 1, $qty ) ?>" min="1" max="<?= (int) CB_Packs::MAX_QTY ?>" step="1" inputmode="numeric"
+                                   aria-label="Кількість: <?= esc_attr( $p['label'] ) ?>" data-cbbf-pack-qty <?= $qty ? '' : 'disabled' ?>>
+                            <button type="button" class="cbbf-stepper__btn" data-cbbf-pack-step="1" aria-label="Більше: <?= esc_attr( $p['label'] ) ?>">+</button>
+                          </div>
+                        </div>
                       <? endforeach ?>
                     </div>
                     <?= $card_option ?>

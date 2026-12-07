@@ -114,12 +114,15 @@ function cb_keycrm_send_order( Order $order, bool $retry = true ): bool {
   // знижка за акцією «другий набір» + знижка за промокодом
   $bf_discount  = is_array( $bf_breakdown ) ? (float) $bf_breakdown['discount'] + (float) ( $bf_breakdown['coupon']['discount'] ?? 0 ) : 0.0;
   $bf_shipping  = is_array( $bf_breakdown ) ? (float) $bf_breakdown['shipping'] : 0.0;
-  if ( is_array( $bf_breakdown ) && ! empty( $bf_breakdown['pack'] ) ) {
-    $products[] = [
-      'price'    => (float) $bf_breakdown['pack']['price'],
-      'quantity' => 1,
-      'name'     => $bf_breakdown['pack']['label'],
-    ];
+  // фірмові пакети: кожен розмір — окрема позиція, ціна за 1 шт × кількість (старі замовлення — один пакет, 1 шт)
+  if ( class_exists( '\CandyBuffet\BlackFriday\Checkout' ) ) {
+    foreach ( \CandyBuffet\BlackFriday\Checkout::breakdown_packs( $bf_breakdown ) as $bf_pack ) {
+      $products[] = [
+        'price'    => $bf_pack['price'],
+        'quantity' => $bf_pack['qty'],
+        'name'     => $bf_pack['label'],
+      ];
+    }
   }
   $bf_gift_product = (int) get_post_meta( $order->ID, 'cbbf_gift_product', true );
   if ( $bf_gift_product ) {
