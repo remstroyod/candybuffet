@@ -458,6 +458,7 @@ final class Fields {
 			[ 'name' => 'popup_delay_min', 'label' => 'Mobile: від, с', 'type' => 'number', 'default_value' => $s['popup_delay_min'], 'wrapper' => [ 'width' => 33 ] ],
 			[ 'name' => 'popup_delay_max', 'label' => 'Mobile: до, с', 'type' => 'number', 'default_value' => $s['popup_delay_max'], 'wrapper' => [ 'width' => 33 ] ],
 			[ 'name' => 'catalog_pdf', 'label' => 'Каталог PDF', 'type' => 'file', 'return_format' => 'url', 'mime_types' => 'pdf', 'instructions' => 'Завантажується лише зі сторінки «Дякуємо».' ],
+			[ 'name' => 'catalog_url', 'label' => 'Посилання на каталог', 'type' => 'url', 'instructions' => 'Якщо вказати посилання, кнопка на сторінці «Дякуємо» відкриє його замість PDF. Для Google Docs або Google Drive надайте доступ до перегляду всім, хто має посилання.' ],
 
 			self::tab( 'Семпл-бокс (форма)' ),
 			$t( 'sample_form_title', 'Заголовок форми' ),

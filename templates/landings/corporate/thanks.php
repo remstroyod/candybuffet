@@ -9,13 +9,18 @@ use CandyBuffet\Landings\Corporate\View as L;
 use CandyBuffet\Landings\Corporate\Settings;
 use CandyBuffet\Landings\Corporate\Text as T;
 
-$pdf = (string) Settings::get( 'catalog_pdf', '' );
-if ( is_numeric( $pdf ) ) {
-	$pdf = (string) wp_get_attachment_url( (int) $pdf );
+$url = trim( (string) Settings::get( 'catalog_url', '' ) );
+$attrs = [ 'target' => '_blank', 'rel' => 'noopener', 'data-lnd-download' => '' ];
+if ( preg_match( '~^https?://~i', $url ) && wp_parse_url( $url, PHP_URL_HOST ) ) {
+	$attrs['href'] = esc_url_raw( $url, [ 'http', 'https' ] );
 }
-// no file in the settings yet → the demo catalog from the theme (placeholder; replace it in the admin)
-if ( $pdf === '' ) {
-	$pdf = get_template_directory_uri() . '/assets/landings/corporate/placeholders/catalog-demo.pdf';
+if ( empty( $attrs['href'] ) ) {
+	$pdf = (string) Settings::get( 'catalog_pdf', '' );
+	if ( is_numeric( $pdf ) ) {
+		$pdf = (string) wp_get_attachment_url( (int) $pdf );
+	}
+	$attrs['href']     = $pdf ?: get_template_directory_uri() . '/assets/landings/corporate/placeholders/catalog-demo.pdf';
+	$attrs['download'] = '';
 }
 ?>
 <section class="cbl-sec cbl-sec--lav cbl-ty">
@@ -25,7 +30,7 @@ if ( $pdf === '' ) {
 			<div class="cbl-eyebrow cbl-eyebrow--center"><?= T::inline( Settings::text( 'ty_eyebrow' ) ) ?></div>
 			<h1 class="cbl-title"><?= T::inline( Settings::text( 'ty_title' ) ) ?></h1>
 			<div class="cbl-btns cbl-btns--center">
-				<?= L::btn( Settings::text( 'ty_download' ), [ 'href' => $pdf, 'download' => '', 'target' => '_blank', 'rel' => 'noopener', 'data-lnd-download' => '' ], 'main', 'download' ) ?>
+				<?= L::btn( Settings::text( 'ty_download' ), $attrs, 'main', 'download' ) ?>
 				<a class="cbl-btn cbl-btn--link"<?= Contacts::attrs( 'instagram' ) ?>><?= Icons::svg( 'instagram', 'cbl-btn__ico', 20 ) ?><span><?= T::inline( Settings::text( 'ty_instagram' ) ) ?></span></a>
 			</div>
 			<div class="cbl-ty__badge"><?= Icons::svg( 'clock', '', 20 ) ?><?= T::inline( Settings::text( 'ty_badge' ) ) ?></div>
