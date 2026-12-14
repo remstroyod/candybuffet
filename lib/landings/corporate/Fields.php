@@ -152,7 +152,7 @@ final class Fields {
 	private static function head_typo( array $more = [] ): array {
 		return self::typo( [
 			'eyebrow' => [ 'Надзаголовок', 'Oswald 22 / 16 px' ],
-			'title'   => [ 'Заголовок блоку', 'Oswald 45 / 26 px' ],
+			'title'   => [ 'Заголовок блоку', 'Oswald 48 / 30 px' ],
 		] + $more );
 	}
 
@@ -187,14 +187,14 @@ final class Fields {
 				self::text( 'btn_catalog', 'Кнопка «Каталог PDF» (pop-up з телефоном)', $d['hero']['btn_catalog'], [ 'wrapper' => [ 'width' => 50 ] ] ),
 				self::text( 'note', 'Примітка під кнопками', $d['hero']['note'] ),
 				self::image( 'image', 'Фото першого екрана', [ 'instructions' => 'Вертикальне фото ~1200×1800. Завантажується без lazy-load (LCP).' ] ),
-			], self::head_typo( [ 'text' => [ 'Підзаголовок', 'Montserrat 22 / 15 px' ], 'facts' => [ 'Факти', 'Montserrat 16 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'text' => [ 'Підзаголовок', 'Montserrat 18 / 16 px' ], 'facts' => [ 'Факти', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'about'     => [ 'label' => '02 · Про подарунки з турботою', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['about'] ), [
 				self::area( 'lead', 'Вступ (темний текст)', $d['about']['lead'], 2 ),
 				self::area( 'text', 'Текст', $d['about']['text'], 6 ),
 				self::text( 'btn_main', 'Кнопка (скрол до квізу)', $d['about']['btn_main'], [ 'wrapper' => [ 'width' => 50 ] ] ),
 				self::text( 'btn_direct', 'Кнопка «Написати в Direct»', $d['about']['btn_direct'], [ 'wrapper' => [ 'width' => 50 ], 'instructions' => 'Посилання — у Налаштуваннях → Контакти.' ] ),
-			], self::head_typo( [ 'lead' => [ 'Вступ', 'Montserrat 20 / 16 px' ], 'text' => [ 'Текст', 'Montserrat 18 / 14 px' ] ] ) ) ],
+			], self::head_typo( [ 'lead' => [ 'Вступ', 'Montserrat 18 / 16 px' ], 'text' => [ 'Текст', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'trust'     => [ 'label' => '03 · Нам довіряють', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['trust'] ), [
 				self::repeater( 'counters', 'Лічильники (анімація count-up)', [
@@ -206,7 +206,7 @@ final class Fields {
 					self::image( 'image', 'Логотип (SVG / PNG)', [ 'wrapper' => [ 'width' => 40 ] ] ),
 					self::text( 'name', 'Назва компанії (alt)', '', [ 'wrapper' => [ 'width' => 60 ] ] ),
 				], [ 'layout' => 'table' ] ),
-			], self::head_typo( [ 'counter' => [ 'Число лічильника', 'Oswald 70 / 34 px' ], 'label' => [ 'Підпис лічильника', 'Montserrat 16 / 11 px' ] ] ) ) ],
+			], self::head_typo( [ 'counter' => [ 'Число лічильника', 'Oswald 70 / 34 px' ], 'label' => [ 'Підпис лічильника', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'occasions' => [ 'label' => '04 · Подарунки під кожну задачу', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['occasions'] ), [
 				self::repeater( 'cards', 'Картки (клік → квіз з обраним приводом)', [
@@ -218,7 +218,7 @@ final class Fields {
 					[ 'name' => 'accent', 'label' => 'Виділити (шампань)', 'type' => 'true_false', 'ui' => 1, 'wrapper' => [ 'width' => 20 ] ],
 					self::visible(),
 				], [ 'button_label' => 'Додати картку' ] ),
-			], self::head_typo( [ 'card_title' => [ 'Назва картки', 'Oswald 28 / 15 px' ], 'card_text' => [ 'Опис картки', 'Montserrat 16 / 11 px' ] ] ) ) ],
+			], self::head_typo( [ 'card_title' => [ 'Назва картки', 'Oswald 24 / 18 px' ], 'card_text' => [ 'Опис картки', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'cases'     => [ 'label' => '05 · Кейси', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['cases'] ), [
 				self::repeater( 'items', 'Кейси (desktop — по 3 зі стрілками, mobile — свайп)', [
@@ -236,7 +236,7 @@ final class Fields {
 				self::text( 'btn_case', 'Кнопка в картці (відкриває квіз з ID кейсу)', $d['cases']['btn_case'] ),
 				self::text( 'btn_more', 'Кнопка «Більше кейсів»', $d['cases']['btn_more'], [ 'wrapper' => [ 'width' => 40 ] ] ),
 				[ 'name' => 'more_url', 'label' => 'Посилання «Більше кейсів»', 'type' => 'url', 'wrapper' => [ 'width' => 60 ], 'instructions' => 'Порожньо — кнопка показує решту кейсів сіткою на цій же сторінці (якщо їх більше 3).' ],
-			], self::head_typo( [ 'case_title' => [ 'Клієнт', 'Oswald 18 / 14 px' ], 'case_text' => [ 'Задача / рішення', 'Montserrat 16 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'case_title' => [ 'Клієнт', 'Oswald 18 / 16 px' ], 'case_text' => [ 'Задача / рішення', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'quiz'      => [ 'label' => '06 · Квіз', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['quiz'] ), [
 				self::area( 'text', 'Текст праворуч', $d['quiz']['text'], 2 ),
@@ -272,7 +272,7 @@ final class Fields {
 				self::text( 'btn_back', 'Назад', $d['quiz']['btn_back'], [ 'wrapper' => [ 'width' => 25 ] ] ),
 				self::text( 'btn_submit', 'Відправити', $d['quiz']['btn_submit'], [ 'wrapper' => [ 'width' => 50 ] ] ),
 				self::tab( 'Типографіка' ),
-			], self::head_typo( [ 'text' => [ 'Текст праворуч', 'Montserrat 18 / 14 px' ], 'question' => [ 'Запитання кроку', 'Oswald 36 / 20 px' ], 'option' => [ 'Варіанти відповідей', 'Montserrat 16 / 14 px' ] ] ) ) ],
+			], self::head_typo( [ 'text' => [ 'Текст праворуч', 'Montserrat 16 / 14 px' ], 'question' => [ 'Запитання кроку', 'Oswald 30 / 22 px' ], 'option' => [ 'Варіанти відповідей', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'how'       => [ 'label' => '07 · Як ми працюємо', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['how'] ), [
 				self::repeater( 'steps', 'Етапи (також на сторінці «Дякуємо»)', [
@@ -281,7 +281,7 @@ final class Fields {
 					self::area( 'text', 'Опис', '', 2, [ 'wrapper' => [ 'width' => 40 ], 'instructions' => '' ] ),
 				], [ 'layout' => 'table' ] ),
 				self::area( 'note', 'Примітка', $d['how']['note'], 1 ),
-			], self::head_typo( [ 'step_title' => [ 'Назва етапу', 'Oswald 24 / 16 px' ], 'step_text' => [ 'Опис етапу', 'Montserrat 15 / 12 px' ] ] ) ) ],
+			], self::head_typo( [ 'step_title' => [ 'Назва етапу', 'Oswald 24 / 18 px' ], 'step_text' => [ 'Опис етапу', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'why'       => [ 'label' => '08 · Чому Candy Buffet', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['why'] ), [
 				self::repeater( 'items', 'Переваги', [
@@ -294,7 +294,7 @@ final class Fields {
 				[ 'name' => 'video_url', 'label' => 'або YouTube / Vimeo URL', 'type' => 'url', 'wrapper' => [ 'width' => 50 ] ],
 				self::text( 'video_title', 'Підпис на постері', $d['why']['video_title'], [ 'wrapper' => [ 'width' => 40 ] ] ),
 				self::text( 'video_caption', 'Другий рядок', $d['why']['video_caption'], [ 'wrapper' => [ 'width' => 60 ] ] ),
-			], self::head_typo( [ 'item_title' => [ 'Назва переваги', 'Oswald 26 / 16 px' ], 'item_text' => [ 'Текст переваги', 'Montserrat 16 / 12 px' ] ] ) ) ],
+			], self::head_typo( [ 'item_title' => [ 'Назва переваги', 'Oswald 24 / 18 px' ], 'item_text' => [ 'Текст переваги', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'reviews'   => [ 'label' => '09 · Відгуки', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['reviews'] ), [
 				self::text( 'rating', 'Рейтинг', $d['reviews']['rating'], [ 'wrapper' => [ 'width' => 20 ] ] ),
@@ -308,13 +308,13 @@ final class Fields {
 				] ),
 				self::text( 'btn_more', 'Кнопка «Більше відгуків»', $d['reviews']['btn_more'], [ 'wrapper' => [ 'width' => 40 ] ] ),
 				[ 'name' => 'more_url', 'label' => 'Посилання «Більше відгуків»', 'type' => 'url', 'wrapper' => [ 'width' => 60 ], 'instructions' => 'Порожньо — показує решту відгуків на сторінці (якщо їх більше 3), інакше веде на Google-профіль.' ],
-			], self::head_typo( [ 'review' => [ 'Текст відгуку', 'Montserrat 16 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'review' => [ 'Текст відгуку', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'sample'    => [ 'label' => '10 · Семпл-бокс', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['sample'] ), [
 				self::repeater( 'items', 'Пункти', [ self::icon(), self::area( 'text', 'Текст', '', 1, [ 'instructions' => '' ] ) ], [ 'layout' => 'table' ] ),
 				self::text( 'btn', 'Кнопка (відкриває форму)', $d['sample']['btn'] ),
 				self::image( 'image', 'Фото' ),
-			], self::head_typo( [ 'item' => [ 'Пункти', 'Montserrat 17 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'item' => [ 'Пункти', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'terms'     => [ 'label' => '11 · Умови співпраці', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['terms'] ), [
 				self::repeater( 'columns', 'Колонки', [
@@ -326,7 +326,7 @@ final class Fields {
 					], [ 'layout' => 'table' ] ),
 					self::text( 'badge', 'Плашка під списком', '', [ 'instructions' => 'Напр.: Передоплата <b>50%</b>' ] ),
 				] ),
-			], self::head_typo( [ 'col_title' => [ 'Заголовок колонки', 'Oswald 30 / 20 px' ], 'col_text' => [ 'Пункти', 'Montserrat 17 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'col_title' => [ 'Заголовок колонки', 'Oswald 24 / 18 px' ], 'col_text' => [ 'Пункти', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'faq'       => [ 'label' => '12 · FAQ', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['faq'] ), [
 				self::area( 'text', 'Текст під заголовком', $d['faq']['text'], 2 ),
@@ -336,7 +336,7 @@ final class Fields {
 					self::visible(),
 					self::area( 'a', 'Відповідь', '', 3 ),
 				], [ 'button_label' => 'Додати питання' ] ),
-			], self::head_typo( [ 'question' => [ 'Питання', 'Oswald 22 / 13 px' ], 'answer' => [ 'Відповідь', 'Montserrat 17 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'question' => [ 'Питання', 'Oswald 20 / 16 px' ], 'answer' => [ 'Відповідь', 'Montserrat 16 / 14 px' ] ] ) ) ],
 
 			'manager'   => [ 'label' => '13 · Персональний менеджер', 'sub_fields' => array_merge( [ self::show() ], self::head( $d['manager'] ), [
 				self::image( 'photo', 'Фото менеджера', [ 'wrapper' => [ 'width' => 30 ] ] ),
@@ -352,13 +352,23 @@ final class Fields {
 				self::text( 'comment_label', 'Поле «Коментар»', $d['manager']['comment_label'], [ 'wrapper' => [ 'width' => 20 ] ] ),
 				self::text( 'btn', 'Кнопка', $d['manager']['btn'], [ 'wrapper' => [ 'width' => 40 ] ] ),
 				self::text( 'privacy', 'Текст згоди', $d['manager']['privacy'], [ 'wrapper' => [ 'width' => 60 ], 'instructions' => '{privacy} — посилання з Налаштувань' ] ),
-			], self::head_typo( [ 'name' => [ 'Ім\'я менеджера', 'Oswald 40 / 20 px' ], 'quote' => [ 'Цитата', 'Montserrat 20 / 13 px' ] ] ) ) ],
+			], self::head_typo( [ 'name' => [ 'Ім\'я менеджера', 'Oswald 30 / 22 px' ], 'quote' => [ 'Цитата', 'Montserrat 18 / 16 px' ] ] ) ) ],
 		];
 
 		acf_add_local_field_group( [
 			'key'                   => 'group_cbl_landing',
 			'title'                 => 'Корпоративний лендинг',
 			'fields'                => self::keyed( [
+				[
+					'name'          => 'menu_on',
+					'label'         => 'Шапка лендингу з меню-якорями',
+					'type'          => 'true_false',
+					'ui'            => 1,
+					'ui_on_text'    => 'Так',
+					'ui_off_text'   => 'Ні',
+					'default_value' => 1,
+					'instructions'  => 'Вимкнено — на лендингу звичайна шапка сайту, як на всіх сторінках (меню нижче не використовується).',
+				],
 				self::repeater( 'menu', 'Меню-якорі в шапці', [
 					self::text( 'label', 'Пункт', '', [ 'wrapper' => [ 'width' => 50 ] ] ),
 					[ 'name' => 'target', 'label' => 'Блок', 'type' => 'select', 'choices' => self::section_choices(), 'wrapper' => [ 'width' => 50 ] ],

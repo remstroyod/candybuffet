@@ -47,9 +47,9 @@
   &__title {
     margin: 30px 0 30px;
     font-family: var(--ff, $oswald);
-    @include fs(30px, 18px);
+    @include fs(24px, 18px);
     line-height: 1.2;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
     color: $graphite;
 

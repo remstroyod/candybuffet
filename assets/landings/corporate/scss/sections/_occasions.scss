@@ -92,9 +92,9 @@
     display: block;
     margin-top: 14px;
     font-family: var(--ff, $oswald);
-    @include fs(28px, 15px);
+    @include fs(24px, 18px);
     line-height: 1.07;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
     color: $graphite;
 
@@ -107,7 +107,7 @@
     display: block;
     margin-top: 14px;
     font-family: var(--ff, $montserrat);
-    @include fs(16px, 11px);
+    @include fs(16px, 14px);
     line-height: 1.65;
     color: $text;
 

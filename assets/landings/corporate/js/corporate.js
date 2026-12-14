@@ -80,7 +80,7 @@
   /* ------------------------------------------------------------------ anchors */
 
   function headerOffset() {
-    var h = qs('[data-cbl-header]');
+    var h = qs('[data-cbl-header]') || qs('header.header'); // own landing header or the site header
     return h ? Math.min(h.getBoundingClientRect().height, 140) : 0;
   }
 

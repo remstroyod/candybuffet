@@ -78,6 +78,13 @@ final class View {
 		return $map[ $layout ] ?? $layout;
 	}
 
+	/** «Шапка лендингу з меню-якорями»: off — the site header of all pages. Not saved yet — on. */
+	public static function own_header(): bool {
+		$v = function_exists( 'get_field' ) ? get_field( 'menu_on', get_queried_object_id() ) : null;
+
+		return $v === null || (bool) $v;
+	}
+
 	/** Header anchor menu — items of disabled/removed sections are hidden. */
 	public static function menu(): array {
 		$rows = function_exists( 'get_field' ) ? get_field( 'menu', get_queried_object_id() ) : null;

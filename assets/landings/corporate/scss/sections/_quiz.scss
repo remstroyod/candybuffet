@@ -74,9 +74,9 @@
     width: 100%;
     margin: 58px 0 34px;
     font-family: var(--ff, $oswald);
-    @include fs(38px, 20px);
+    @include fs(30px, 22px);
     line-height: 1.15;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
     color: $graphite;
 

@@ -30,7 +30,7 @@
   &__lead {
     margin-bottom: 22px;
     font-family: var(--ff, $montserrat);
-    @include fs(20px, 16px);
+    @include fs(18px, 16px);
     line-height: 1.75;
     color: $graphite;
 

@@ -46,19 +46,19 @@
 
   &__title {
     font-family: var(--ff, $oswald);
-    @include fs(64px, 26px);
+    @include fs(48px, 30px);
     line-height: 1.02;
 
-    // short laptop screens: the title gets smaller with the window height (64px from ~760px high)
+    // short laptop screens: the title gets smaller with the window height (48px from ~570px high)
     @include desk {
-      font-size: min(var(--fs-d, 64px), 8.4vh);
+      font-size: min(var(--fs-d, 48px), 8.4vh);
     }
   }
 
   &__text {
     margin-top: clamp(14px, 3.2vh, 34px);
     font-family: var(--ff, $montserrat);
-    @include fs(22px, 14px);
+    @include fs(18px, 16px);
     line-height: 1.6;
     color: $text;
 
@@ -73,14 +73,23 @@
     gap: clamp(12px, 2.6vh, 28px) 30px;
     margin-top: clamp(20px, 4.4vh, 50px);
     font-family: var(--ff, $montserrat);
-    @include fs(16px, 11px);
+    @include fs(16px, 14px);
     line-height: 1.45;
-    font-weight: 500;
+    font-weight: 400;
     color: $graphite;
 
     @include mob {
       gap: 16px 12px;
       margin-top: 24px;
+    }
+
+    // the narrowest phones: «персоналізація» fits the half-width column
+    @media (max-width: 374px) {
+      font-size: var(--fs-m, 13px);
+    }
+
+    > li > span:last-child {
+      min-width: 0;
     }
   }
 

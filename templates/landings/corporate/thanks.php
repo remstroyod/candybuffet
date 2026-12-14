@@ -1,6 +1,7 @@
 <?php
 /**
- * «Дякуємо» page (/corporate-gifts/thank-you/): steps, «Завантажити каталог PDF» (catalog_download), Instagram.
+ * «Дякуємо» page (/corporate-gifts/thank-you/): «Дякуємо», then «Завантажити каталог PDF» (catalog_download) and
+ * Instagram, the «Відповімо до 24 годин» badge, the steps.
  */
 use CandyBuffet\Landings\Corporate\Contacts;
 use CandyBuffet\Landings\Corporate\Icons;
@@ -23,6 +24,10 @@ if ( $pdf === '' ) {
 		<div class="cbl-ty__head">
 			<div class="cbl-eyebrow cbl-eyebrow--center"><?= T::inline( Settings::text( 'ty_eyebrow' ) ) ?></div>
 			<h1 class="cbl-title"><?= T::inline( Settings::text( 'ty_title' ) ) ?></h1>
+			<div class="cbl-btns cbl-btns--center">
+				<?= L::btn( Settings::text( 'ty_download' ), [ 'href' => $pdf, 'download' => '', 'target' => '_blank', 'rel' => 'noopener', 'data-lnd-download' => '' ], 'main', 'download' ) ?>
+				<a class="cbl-btn cbl-btn--link"<?= Contacts::attrs( 'instagram' ) ?>><?= Icons::svg( 'instagram', 'cbl-btn__ico', 20 ) ?><span><?= T::inline( Settings::text( 'ty_instagram' ) ) ?></span></a>
+			</div>
 			<div class="cbl-ty__badge"><?= Icons::svg( 'clock', '', 20 ) ?><?= T::inline( Settings::text( 'ty_badge' ) ) ?></div>
 		</div>
 		<div class="cbl-ty__sub"><?= T::inline( Settings::text( 'ty_steps_title' ) ) ?></div>
@@ -37,9 +42,5 @@ if ( $pdf === '' ) {
 			<?php endforeach; ?>
 		</ol>
 		<p class="cbl-note cbl-note--plain"><?= T::inline( Settings::text( 'ty_note' ) ) ?></p>
-		<div class="cbl-btns cbl-btns--center">
-			<?= L::btn( Settings::text( 'ty_download' ), [ 'href' => $pdf, 'download' => '', 'target' => '_blank', 'rel' => 'noopener', 'data-lnd-download' => '' ], 'main', 'download' ) ?>
-			<a class="cbl-btn cbl-btn--link"<?= Contacts::attrs( 'instagram' ) ?>><?= Icons::svg( 'instagram', 'cbl-btn__ico', 20 ) ?><span><?= T::inline( Settings::text( 'ty_instagram' ) ) ?></span></a>
-		</div>
 	</div>
 </section>

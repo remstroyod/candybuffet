@@ -62,7 +62,7 @@
   &__list {
     margin: 50px 0 56px;
     font-family: var(--ff, $montserrat);
-    @include fs(17px, 13px);
+    @include fs(16px, 14px);
     color: $graphite;
 
     li {

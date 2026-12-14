@@ -165,9 +165,9 @@
 
 .cbl-title {
   font-family: var(--ff, $oswald);
-  @include fs(45px, 26px);
-  line-height: 1.15;
-  font-weight: 500;
+  @include fs(48px, 30px);
+  line-height: 1.2;
+  font-weight: 400;
   color: $graphite;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -175,8 +175,8 @@
 
 .cbl-text {
   font-family: var(--ff, $montserrat);
-  @include fs(18px, 14px);
-  line-height: 1.67;
+  @include fs(16px, 14px);
+  line-height: 1.5;
   color: $text;
 
   p + p {
@@ -302,7 +302,7 @@
 
 .cbl-dashlist {
   font-family: var(--ff, $montserrat);
-  @include fs(17px, 13px);
+  @include fs(16px, 14px);
   line-height: 1.45;
   color: $text;
 

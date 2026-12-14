@@ -45,7 +45,7 @@
     display: inline-flex;
     align-items: center;
     gap: 14px;
-    margin-top: 34px;
+    margin-top: 36px;
     padding: 18px 28px;
     background: $white;
     font-size: 17px;
@@ -59,6 +59,16 @@
       margin-top: 18px;
       padding: 12px 14px;
       font-size: 12px;
+    }
+  }
+
+  // «Завантажити каталог PDF» + Instagram between «Дякуємо» and the «Відповімо…» badge:
+  // the same gap above and below the buttons (the badge keeps it too)
+  .cbl-btns {
+    margin-top: 36px;
+
+    @include mob {
+      margin-top: 18px;
     }
   }
 
@@ -123,7 +133,7 @@
     font-family: $oswald;
     font-size: 20px;
     line-height: 1.15;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
 
     @include mob {
@@ -154,11 +164,4 @@
     margin-top: 26px;
   }
 
-  .cbl-btns {
-    margin-top: 70px;
-
-    @include mob {
-      margin-top: 30px;
-    }
-  }
 }

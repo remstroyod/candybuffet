@@ -85,9 +85,9 @@
   &__name {
     display: block;
     font-family: var(--ff, $oswald);
-    @include fs(40px, 20px);
+    @include fs(30px, 22px);
     line-height: 1.15;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
   }
 
@@ -109,7 +109,7 @@
     margin-top: 44px;
     padding-left: 44px;
     font-family: var(--ff, $montserrat);
-    @include fs(20px, 13px);
+    @include fs(18px, 16px);
     line-height: 1.65;
     font-style: italic;
     color: $graphite;
@@ -211,7 +211,7 @@
     font-family: $oswald;
     font-size: 40px;
     line-height: 1.15;
-    font-weight: 500;
+    font-weight: 400;
     text-transform: uppercase;
 
     @include mob {
